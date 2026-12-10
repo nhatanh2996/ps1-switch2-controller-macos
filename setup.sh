@@ -19,7 +19,7 @@ sha() { shasum -a 256 "$1" | awk '{print $1}'; }
 if [ ! -d DuckStation.app ]; then
   echo "== Tải DuckStation"
   curl -fL --progress-bar -o "$TMP/duck.zip" "$DUCK_URL"
-  want="$(curl -fsSL "$DUCK_API" | awk '/"name": "duckstation-mac-release.zip"/{f=1} f && /"digest"/{sub(/.*sha256:/,""); sub(/".*/,""); print; exit}' 2>/dev/null || true)"
+  want="$(curl -fsSL "$DUCK_API" 2>/dev/null | awk '/"name": "duckstation-mac-release.zip"/{f=1} f && /"digest"/{sub(/.*sha256:/,""); sub(/".*/,""); print; exit}' 2>/dev/null || true)"
   have="$(sha "$TMP/duck.zip")"
   if [ -z "$want" ]; then echo "Không lấy được checksum từ GitHub, dừng."; exit 1; fi
   [ "$want" = "$have" ] || { echo "Checksum DuckStation không khớp ($have != $want)."; exit 1; }
@@ -47,8 +47,12 @@ if [ ! -f "$DATA/settings.ini" ]; then
 fi
 [ -f "$DATA/settings.ini" ] || { echo "DuckStation không tạo được settings.ini."; exit 1; }
 if ! grep -q '^SearchDirectory = ' "$DATA/settings.ini"; then
-  awk -v d="$ROOT/bios" '{print} /^\[BIOS\]$/ {print "SearchDirectory = " d}' "$DATA/settings.ini" > "$TMP/s.ini"
-  cp "$TMP/s.ini" "$DATA/settings.ini"
+  if grep -q '^\[BIOS\]$' "$DATA/settings.ini"; then
+    awk -v d="$ROOT/bios" '{print} /^\[BIOS\]$/ {print "SearchDirectory = " d}' "$DATA/settings.ini" > "$TMP/s.ini"
+    cp "$TMP/s.ini" "$DATA/settings.ini"
+  else
+    printf '\n[BIOS]\nSearchDirectory = %s\n' "$ROOT/bios" >> "$DATA/settings.ini"
+  fi
 fi
 if ! grep -q '^RecursivePaths = ' "$DATA/settings.ini"; then
   printf '\n[GameList]\nRecursivePaths = %s\n' "$ROOT/games" >> "$DATA/settings.ini"
