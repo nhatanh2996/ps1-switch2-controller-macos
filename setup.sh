@@ -19,7 +19,7 @@ sha() { shasum -a 256 "$1" | awk '{print $1}'; }
 if [ ! -d DuckStation.app ]; then
   echo "== Tải DuckStation"
   curl -fL --progress-bar -o "$TMP/duck.zip" "$DUCK_URL"
-  want="$(curl -fsSL "$DUCK_API" | tr -d ' \n' | grep -o '"name":"duckstation-mac-release.zip"[^}]*' | grep -o 'sha256:[0-9a-f]*' | head -1 | cut -d: -f2 || true)"
+  want="$(curl -fsSL "$DUCK_API" | awk '/"name": "duckstation-mac-release.zip"/{f=1} f && /"digest"/{sub(/.*sha256:/,""); sub(/".*/,""); print; exit}' || true)"
   have="$(sha "$TMP/duck.zip")"
   if [ -z "$want" ]; then echo "Không lấy được checksum từ GitHub, dừng."; exit 1; fi
   [ "$want" = "$have" ] || { echo "Checksum DuckStation không khớp ($have != $want)."; exit 1; }
