@@ -19,7 +19,7 @@ sha() { shasum -a 256 "$1" | awk '{print $1}'; }
 if [ ! -d DuckStation.app ]; then
   echo "== Tải DuckStation"
   curl -fL --progress-bar -o "$TMP/duck.zip" "$DUCK_URL"
-  want="$(curl -fsSL "$DUCK_API" | awk '/"name": "duckstation-mac-release.zip"/{f=1} f && /"digest"/{sub(/.*sha256:/,""); sub(/".*/,""); print; exit}' || true)"
+  want="$(curl -fsSL "$DUCK_API" | awk '/"name": "duckstation-mac-release.zip"/{f=1} f && /"digest"/{sub(/.*sha256:/,""); sub(/".*/,""); print; exit}' 2>/dev/null || true)"
   have="$(sha "$TMP/duck.zip")"
   if [ -z "$want" ]; then echo "Không lấy được checksum từ GitHub, dừng."; exit 1; fi
   [ "$want" = "$have" ] || { echo "Checksum DuckStation không khớp ($have != $want)."; exit 1; }
@@ -35,7 +35,7 @@ if [ ! -f sdl/libSDL3.0.dylib ]; then
   cp "$TMP/libSDL3.0.dylib" sdl/libSDL3.0.dylib
 fi
 
-mkdir -p games bios
+mkdir -p games bios "$HOME/Library/Application Support"
 
 echo "== Cấu hình đường dẫn BIOS và games"
 if [ ! -f "$DATA/settings.ini" ]; then
