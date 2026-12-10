@@ -52,3 +52,6 @@ Bàn phím (mặc định): mũi tên = D-pad, `WASD` = cần trái, `I J K L` =
 - Cắm dây USB-C: chưa test. SDL trong DuckStation cần thư viện `libusb`, mà app không kèm theo và máy chưa cài qua Homebrew, nên nhiều khả năng chưa nhận.
 - DuckStation chỉ ký ad-hoc, không được Apple notarize.
 - Config: `~/Library/Application Support/DuckStation/settings.ini`.
+
+## License
+MIT cho script và tài liệu trong repo này ([LICENSE](LICENSE)). DuckStation, switch2mac và OpenBIOS do `setup.sh` tải hoặc kèm theo có license riêng của từng project; `bios/openbios.bin` theo [bios/OPENBIOS-NOTICE.md](bios/OPENBIOS-NOTICE.md).

@@ -9,3 +9,4 @@ DuckStation.app/
 sdl/*.dylib
 .DS_Store
 *.bin.bak
+*.zip
