@@ -1,0 +1,11 @@
+# Game dump và BIOS của Sony: không bao giờ commit
+games/*
+!games/README.md
+bios/*
+!bios/openbios.bin
+!bios/OPENBIOS-NOTICE.md
+# Tải về bởi setup.sh
+DuckStation.app/
+sdl/*.dylib
+.DS_Store
+*.bin.bak
